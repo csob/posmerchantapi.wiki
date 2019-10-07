@@ -1,6 +1,6 @@
 ## [Home](https://github.com/csob/posmerchantapi/wiki)
 ### [1. Slovníček nejdůležitějších pojmů](https://github.com/csob/posmerchantapi/wiki/Slovn%C3%AD%C4%8Dek-nejd%C5%AFle%C5%BEit%C4%9Bj%C5%A1%C3%ADch-pojm%C5%AF) 
-### 2. Funkce pmAPI
+### [2. Funkce pmAPI](https://github.com/csob/posmerchantapi/wiki/Funkce-pmAPI)
 ###     2.1. Transakce
 ####           2.1.1. Stav transakce
 #####           2.1.1.1. Zjištění stavu transakce payment/state
