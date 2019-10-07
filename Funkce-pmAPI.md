@@ -11,7 +11,7 @@ Transakce může nabývat stavů:
 
 **Stavy transakce**
 
-![Stavy transakce](https://github.com/gbily/Test/blob/e8ab669caa1d226879c1924e5ec995ef9d9515a0/Stavy%20transakce.png "Stavy transakce")
+![Stavy transakce](https://github.com/csob/posmerchantapi/blob/img/Stavy%20transakce.png "Stavy transakce")
 
 #####           2.1.1.1. Zjištění stavu transakce payment/state
 Metoda sloužící ke zjištění aktuálního stavu transakce. Obchodník si její pomocí může ověřit existenci konkrétní transakce, popřípadě zkontrolovat provedení změny stavu, zaúčtování.
@@ -34,13 +34,13 @@ Doba vyřízení žádosti závisí na rychlosti vyřízení žádosti v bance. 
 
 **Stavy požadavku na změnu stavu transakce**
 
-![Stavy požadavku na změnu stavu transakce](https://github.com/gbily/Test/blob/e8ab669caa1d226879c1924e5ec995ef9d9515a0/Stavy%20po%C5%BEadavku%20na%20zm%C4%9Bnu%20stavu%20transakce.png "Stavy požadavku na změnu stavu transakce")
+![Stavy požadavku na změnu stavu transakce](https://github.com/csob/posmerchantapi/blob/img/Stavy%20po%C5%BEadavku%20na%20zm%C4%9Bnu%20stavu%20transakce.png "Stavy požadavku na změnu stavu transakce")
 
 U transakcí ve stavu autorizováno/zaúčtováno je možné zadat částku reverzalu/znovuproplacení. Takzvaný částečný reverzal/částečné znovuproplacení. Částka musí být větší než nula a menší nebo rovna částce transakce.
 
 **Životní cyklus transakce**
 
-![Životní cyklus transakce](https://github.com/gbily/Test/blob/e8ab669caa1d226879c1924e5ec995ef9d9515a0/%C5%BDivotn%C3%AD%20cyklus%20transakce.png "Životní cyklus transakce")
+![Životní cyklus transakce](https://github.com/csob/posmerchantapi/blob/img/%C5%BDivotn%C3%AD%20cyklus%20transakce.png "Životní cyklus transakce")
 
 #####           2.1.1.3.	Reverzování transakce payment/reverse
 Metoda požádá o odvolání úspěšně autorizované nebo zaúčtované transakce.
