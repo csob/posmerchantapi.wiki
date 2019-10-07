@@ -20,7 +20,7 @@
     * [Stažení aktuálního kurzovního lístku dcc/kurz](https://github.com/csob/posmerchantapi/wiki/Funkce-pmAPI#2411sta%C5%BEen%C3%AD-aktu%C3%A1ln%C3%ADho-kurzovn%C3%ADho-l%C3%ADstku-dcckurz)
 * [Pomocné funkce](https://github.com/csob/posmerchantapi/wiki/Funkce-pmAPI#25-pomocn%C3%A9-funkce)
     * [Kontrola dostupnosti echo](https://github.com/csob/posmerchantapi/wiki/Funkce-pmAPI#251kontrola-dostupnosti-echo)
-### 3. Postup integrace, klíče a kde je vzít
+### [3. Postup integrace, klíče a kde je vzít](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt)
 ###    3.1. První fáze
 ###     3.2. Generování testovacích klíčů
 ###     3.3. Integrace
