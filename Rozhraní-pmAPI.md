@@ -358,9 +358,9 @@ Podpis odpovědi je shodný s operací payment/reverse.
 ####           4.3.2.	Výpisy
 Pro přístup ke konkrétnímu výpisu je nutné zadat jeho unikátní ReportId. Tento identifikátor je uveden v POSMerchantu (https://posman.csob.cz/posmerchant), na záložce Obchodníci – Výpisy.
 
-![Výpisy](https://github.com/gbily/Test/blob/img/V%C3%BDpisy.png "Výpisy")
+![Výpisy](https://github.com/csob/posmerchantapi/blob/img/V%C3%BDpisy.png "Výpisy")
 
-![Detail výpisů](https://github.com/gbily/Test/blob/img/Detail%20v%C3%BDpis%C5%AF.png "Detail výpisů")
+![Detail výpisů](https://github.com/csob/posmerchantapi/blob/img/Detail%20v%C3%BDpis%C5%AF.png "Detail výpisů")
 #####           4.3.2.1.	Seznam vygenerovaných výpisů report/list
 HTTP metoda: **POST**
 
