@@ -21,34 +21,34 @@
 * [Pomocné funkce](https://github.com/csob/posmerchantapi/wiki/Funkce-pmAPI#25-pomocn%C3%A9-funkce)
     * [Kontrola dostupnosti echo](https://github.com/csob/posmerchantapi/wiki/Funkce-pmAPI#251kontrola-dostupnosti-echo)
 ### [3. Postup integrace, klíče a kde je vzít](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt)
-###    3.1. První fáze
-###     3.2. Generování testovacích klíčů
-###     3.3. Integrace
-####           3.3.1.	Integrační prostředí pmAPI
-###     3.4. Schválení
-###     3.5. Generování ostrých klíčů
-###     3.6. Potvrzení ostrého klíče obchodníkem
-###     3.7. Ostrý provoz
-## 4. Rozhraní pmAPI
-###     4.1. Volání rozhraní pmAPI
-###     4.2. Podepisování
-####           4.2.1.	Sestavení podpisu volání
-#####           4.2.1.1.	Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST
-#####           4.2.1.2.	Příklad sestavení podpisu pro požadavek posílaný pomocí metody GET
-####           4.2.2.	Ověření podpisu odpovědi
-#####           4.2.2.1.	Příklad sestavení podpisu pro odpověď
-###     4.3. Podepisování
-####           4.3.1.	Transakce
-#####           4.3.1.1.	Zjištění stavu transakce payment/state
-#####           4.3.1.2.	Reverzování transakce payment/reverse
-#####           4.3.1.3.	Znovuproplacení transakce payment/process
-####           4.3.2.	Výpisy
-#####           4.3.2.1.	Seznam vygenerovaných výpisů report/list
-#####           4.3.2.2.	Stažení konkrétního výpisu report/get
-####           4.3.3.	Account Transport
-#####           4.3.3.1.	Seznam tapů transport/tap/list
-#####           4.3.3.2.	Seznam clearingových transakcí transport/clear/list
-####           4.3.4.	DCC
-#####           4.3.4.1.	Aktuální kurzovní lístek dcc/kurz
-####           4.3.5.	Pomocné funkce
-#####           4.3.5.1.	Kontrola dostupnosti echo
+* [První fáze](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#31-prvn%C3%AD-f%C3%A1ze)
+* [Generování testovacích klíčů](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#32-generov%C3%A1n%C3%AD-testovac%C3%ADch-kl%C3%AD%C4%8D%C5%AF)
+* [Integrace](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#33-integrace)
+  * [Integrační prostředí pmAPI](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#331integra%C4%8Dn%C3%AD-prost%C5%99ed%C3%AD-pmapi)
+* [Schválení](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#34-schv%C3%A1len%C3%AD)
+* [Generování ostrých klíčů](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#35-generov%C3%A1n%C3%AD-ostr%C3%BDch-kl%C3%AD%C4%8D%C5%AF)
+* [Potvrzení ostrého klíče obchodníkem](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#36-potvrzen%C3%AD-ostr%C3%A9ho-kl%C3%AD%C4%8De-obchodn%C3%ADkem)
+* [Ostrý provoz](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#37-ostr%C3%BD-provoz)
+### 4. Rozhraní pmAPI
+* Volání rozhraní pmAPI
+* Podepisování
+  * Sestavení podpisu volání
+    * Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST
+    * Příklad sestavení podpisu pro požadavek posílaný pomocí metody GET
+  * Ověření podpisu odpovědi
+    * Příklad sestavení podpisu pro odpověď
+* Podepisování
+  * Transakce
+    * Zjištění stavu transakce payment/state
+    * Reverzování transakce payment/reverse
+    * Znovuproplacení transakce payment/process
+  * Výpisy
+    * Seznam vygenerovaných výpisů report/list
+    * Stažení konkrétního výpisu report/get
+  * Account Transport
+    * Seznam tapů transport/tap/list
+    * Seznam clearingových transakcí transport/clear/list
+  * DCC
+    * Aktuální kurzovní lístek dcc/kurz
+  * Pomocné funkce
+    * Kontrola dostupnosti echo
