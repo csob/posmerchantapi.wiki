@@ -29,26 +29,26 @@
 * [Generování ostrých klíčů](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#35-generov%C3%A1n%C3%AD-ostr%C3%BDch-kl%C3%AD%C4%8D%C5%AF)
 * [Potvrzení ostrého klíče obchodníkem](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#36-potvrzen%C3%AD-ostr%C3%A9ho-kl%C3%AD%C4%8De-obchodn%C3%ADkem)
 * [Ostrý provoz](https://github.com/csob/posmerchantapi/wiki/Postup-integrace,-kl%C3%AD%C4%8De-a-kde-je-vz%C3%ADt#37-ostr%C3%BD-provoz)
-### 4. Rozhraní pmAPI
-* Volání rozhraní pmAPI
-* Podepisování
-  * Sestavení podpisu volání
-    * Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST
-    * Příklad sestavení podpisu pro požadavek posílaný pomocí metody GET
-  * Ověření podpisu odpovědi
-    * Příklad sestavení podpisu pro odpověď
-* Podepisování
-  * Transakce
-    * Zjištění stavu transakce payment/state
-    * Reverzování transakce payment/reverse
-    * Znovuproplacení transakce payment/process
-  * Výpisy
-    * Seznam vygenerovaných výpisů report/list
-    * Stažení konkrétního výpisu report/get
-  * Account Transport
-    * Seznam tapů transport/tap/list
-    * Seznam clearingových transakcí transport/clear/list
-  * DCC
-    * Aktuální kurzovní lístek dcc/kurz
-  * Pomocné funkce
-    * Kontrola dostupnosti echo
+### [4. Rozhraní pmAPI](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI)
+* [Volání rozhraní pmAPI](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#41-vol%C3%A1n%C3%AD-rozhran%C3%AD-pmapi)
+* [Podepisování](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#42-podepisov%C3%A1n%C3%AD)
+  * [Sestavení podpisu volání](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#421sestaven%C3%AD-podpisu-vol%C3%A1n%C3%AD)
+    * [Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4211p%C5%99%C3%ADklad-sestaven%C3%AD-podpisu-pro-po%C5%BEadavek-pos%C3%ADlan%C3%BD-pomoc%C3%AD-metody-post)
+    * [Příklad sestavení podpisu pro požadavek posílaný pomocí metody GET](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4212p%C5%99%C3%ADklad-sestaven%C3%AD-podpisu-pro-po%C5%BEadavek-pos%C3%ADlan%C3%BD-pomoc%C3%AD-metody-get)
+  * [Ověření podpisu odpovědi](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#422ov%C4%9B%C5%99en%C3%AD-podpisu-odpov%C4%9Bdi)
+    * [Příklad sestavení podpisu pro odpověď](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4221p%C5%99%C3%ADklad-sestaven%C3%AD-podpisu-pro-odpov%C4%9B%C4%8F)
+* [Podepisování](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#43-podepisov%C3%A1n%C3%AD)
+  * [Transakce](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#431transakce)
+    * [Zjištění stavu transakce payment/state](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4311zji%C5%A1t%C4%9Bn%C3%AD-stavu-transakce-paymentstate)
+    * [Reverzování transakce payment/reverse](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4312reverzov%C3%A1n%C3%AD-transakce-paymentreverse)
+    * [Znovuproplacení transakce payment/process](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4313znovuproplacen%C3%AD-transakce-paymentprocess)
+  * [Výpisy](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#432v%C3%BDpisy)
+    * [Seznam vygenerovaných výpisů report/list](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4321seznam-vygenerovan%C3%BDch-v%C3%BDpis%C5%AF-reportlist)
+    * [Stažení konkrétního výpisu report/get](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4322sta%C5%BEen%C3%AD-konkr%C3%A9tn%C3%ADho-v%C3%BDpisu-reportget)
+  * [Account Transport](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#433account-transport)
+    * [Seznam tapů transport/tap/list](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4331seznam-tap%C5%AF-transporttaplist)
+    * [Seznam clearingových transakcí transport/clear/list](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4332seznam-clearingov%C3%BDch-transakc%C3%AD-transportclearlist)
+  * [DCC](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#434dcc)
+    * [Aktuální kurzovní lístek dcc/kurz](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4341aktu%C3%A1ln%C3%AD-kurzovn%C3%AD-l%C3%ADstek-dcckurz)
+  * [Pomocné funkce](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#435pomocn%C3%A9-funkce)
+    * [Kontrola dostupnosti echo](https://github.com/csob/posmerchantapi/wiki/Rozhran%C3%AD-pmAPI#4351kontrola-dostupnosti-echo)
