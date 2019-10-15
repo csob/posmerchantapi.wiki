@@ -824,8 +824,8 @@ XML formát:
 ```
 <DCCKL>
 <ITEM>
-<CURRENCY_NUM_SRC> textový kód vstupní měny </CURRENCY_TXT_SRC> 
-<CURRENCY_NUM_SRC> číselný kód vstupní měny </CURRENCY_NUM_SRC>
+      <CURRENCY_NUM_SRC> textový kód vstupní měny </CURRENCY_TXT_SRC> 
+      <CURRENCY_NUM_SRC> číselný kód vstupní měny </CURRENCY_NUM_SRC>
       <CURRENCY_TXT_DST> textový kód výstupní měny </CURRENCY_TXT_DST>
       <CURRENCY_NUM_DST> číselný kód výstupní měny </CURRENCY_NUM_DST>
       <AMOUNT> částka za jednotku vstupní měny </AMOUNT>
