@@ -488,8 +488,163 @@ curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/report/get/12547/458849/000
 Standardní HTTP status kódy.
 
 Soubor výpisu.
-####           4.3.3.	Account Transport
-#####           4.3.3.1.	Seznam tapů transport/tap/list
+####           4.3.3.	Uživatelské reporty
+Umožňuje stahování výpisů z PM API do souboru CSV či XLMS. Stahování probíhá na pozadí a následně je možné tento výpis kdykoli znova stáhnout. Report se vytváří na základě dané konfigurace. Konfigurace reportů lze vyhledat v POSMerchantu (https://posman.csob.cz/posmerchant), na záložce Obchodníci – Uživatelské reporty.
+
+![Uživatelské reporty](https://github.com/gbily/Test/blob/master/U%C5%BEivatelsk%C3%A9%20reporty.png "Uživatelské reporty")
+
+#####           4.3.3.1.	Seznam vygenerovaných výpisů customReport/list
+HTTP metoda: **POST**
+
+Formát dat: **JSON**
+
+**Požadavek**
+
+| Položka   | Typ    | Popis                                         |
+|-----------|--------|-----------------------------------------------|
+| MerchantId     | String | Identifikátor obchodníka. |
+| Date    | String | Datum ve formátu YYYYMMDD.    |
+| Signature | String | Podpis požadavku, kódováno v BASE64.         |
+
+**Struktura dat podpisu volání:**
+
+MerchantId|Date
+
+**Příklad volání:**
+```
+curl -v –X POST https://posman.csob.cz/api/pmapi/v1.0/customReport/list \
+-H "Content-Type:application/json" \
+-d '{
+  "MerchantId":"12547",
+  "Date":"20160215",
+  "Signature":"base64-encoded-signature"
+}'
+```
+**Návratové hodnoty**
+
+| Položka   | Typ    | Popis                                         |
+|-----------|--------|-----------------------------------------------|
+| MerchantId     | String | Identifikátor obchodníka. |
+| ReportId      | String | Identifikátor výpisu.   |
+| Date    | String | Datum ve formátu YYYYMMDD.    |
+| ResultCode    | Number | Výsledek operace, viz. výčet.    |
+| ResultMessage    | String | Textový popis výsledku operace.    |
+| Files    | Object | Seznam názvů souborů výpisů.    |
+| Signature | String | Podpis požadavku, kódováno v BASE64.         |
+
+Report:
+
+| Položka   | Typ    | Popis                                         |
+|-----------|--------|-----------------------------------------------|
+| Name     | String | Název výpisu. |
+
+Návratové kódy:
+
+| ResultCode | ResultMessage            | Popis                              |
+|------------|--------------------------|------------------------------------|
+| 0          | OK                       | Operace proběhla korektně.         |
+| 100        | Missing parameter {name} | Chybějící povinný parametr.        |
+| 110        | Invalid parameter {name} | Chybný formát parametru.           |
+| 120        | Merchant not found        | Obchodník nenalezen.                |
+| 130        | Report not found      | Výpis nenalezen. |
+
+**Struktura dat pro podpis odpovědi:**
+
+MerchantId|ReportId|Date|ResultCode|ResultMessage|[Files]*
+
+Files:
+
+Name|Dir|Extension|Length|LastModified
+
+**Příklad návratových hodnot pro úspěšně zpracovaný požadavek:**
+```
+{
+  "MerchantId":"12547",
+  "ReportId":"458849",
+  "Date":"20160215",
+  "ResultCode":0,
+  "ResultMessage":"OK",
+  "Files":[
+    {
+      "name": "00001.zip",
+    },
+    {
+      "name": "00002.zip",
+    },
+    {
+      "name": "00003.zip",
+    }
+  ],
+  "Signature":"base64-encoded-signature"
+}
+```
+**Příklad návratových hodnot pro neúspěšně zpracovaný požadavek:**
+```
+{
+  "MerchantId":"12547",
+  "Date":"20160215",
+  "ResultCode":100,
+  "ResultMessage":"Missing parameter 'ReportId'",
+  "Signature":"base64-encoded-signature"
+}
+```
+#####           4.3.3.2.	Stažení konkrétního výpisu customReport/get
+HTTP metoda: **GET**
+Formát dat: **URL**
+ 
+**Požadavek**
+
+| Položka   | Typ    | Popis                                         |
+|-----------|--------|-----------------------------------------------|
+| MerchantId     | String | Identifikátor obchodníka. |
+| Year      | String | Rok výpisu.   |
+| Month    | String | Měsíc výpisu.    |
+| File    | String | Název souboru výpisu.    |
+| Signature | String | Podpis požadavku, kódováno v BASE64.         |
+
+**Struktura dat podpisu volání:**
+
+MerchantId|Year|Month|File
+
+**URL**
+```
+https://posman.csob.cz/api/pmapi/v1.0/customReport/get/{MerchantId}/{Year}/{Month}/{File}/{Signature}
+```
+**Příklad volání:**
+```
+curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/customReport/get/12547/2020/01/00001.zip/url-encoded-base64-encoded-signature
+```
+**Návratové hodnoty**
+Standardní HTTP status kódy.
+
+#####           4.3.3.2.	Stažení konkrétního výpisu customReport/get
+HTTP metoda: **GET**
+Formát dat: **URL**
+ 
+**Požadavek**
+
+| Položka   | Typ    | Popis                                         |
+|-----------|--------|-----------------------------------------------|
+| MerchantId     | String | Identifikátor obchodníka. |
+| File    | String | Název souboru výpisu.    |
+| Signature | String | Podpis požadavku, kódováno v BASE64.         |
+
+**Struktura dat podpisu volání:**
+
+MerchantId|File
+
+**URL**
+```
+https://posman.csob.cz/api/pmapi/v1.0/customReport/get/{MerchantId}/{File}/{Signature}
+```
+**Příklad volání:**
+```
+curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/customReport/get/12547/00001.zip/url-encoded-base64-encoded-signature
+```
+**Návratové hodnoty**
+Standardní HTTP status kódy.
+####           4.3.4.	Account Transport
+#####           4.3.4.1.	Seznam tapů transport/tap/list
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -647,7 +802,7 @@ TerminalId|TerminalStatus|TerminalResponse|StoplistVersion|Token|MaskedPan|Vs|Ta
   "Signature":"base64-encoded-signature"
 }
 ```
-#####           4.3.3.2.	Seznam clearingových transakcí transport/clear/list
+#####           4.3.4.2.	Seznam clearingových transakcí transport/clear/list
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -772,8 +927,8 @@ Token|MaskedPan|AmountBase|AmountFinal|FirstTapDttm|LastTapDttm|PayDttm|Vs
   "Signature":"base64-encoded-signature"
 }
 ```
-####           4.3.4.	DCC
-#####           4.3.4.1.	Aktuální kurzovní lístek dcc/kurz
+####           4.3.5.	DCC
+#####           4.3.5.1.	Aktuální kurzovní lístek dcc/kurz
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -889,8 +1044,8 @@ XML formát:
   "Signature":"base64-encoded-signature"
 }
 ```
-####           4.3.5.	Pomocné funkce
-#####           4.3.5.1.	Kontrola dostupnosti echo
+####           4.3.6.	Pomocné funkce
+#####           4.3.6.1.	Kontrola dostupnosti echo
 HTTP metoda: **GET**
 
 **Požadavek**
