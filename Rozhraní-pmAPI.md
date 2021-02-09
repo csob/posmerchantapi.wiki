@@ -491,7 +491,7 @@ Soubor výpisu.
 ####           4.3.3.	Uživatelské reporty
 Umožňuje stahování výpisů z PM API do souboru CSV či XLMS. Stahování probíhá na pozadí a následně je možné tento výpis kdykoli znova stáhnout. Report se vytváří na základě dané konfigurace. Konfigurace reportů lze vyhledat v POSMerchantu (https://posman.csob.cz/posmerchant), na záložce Obchodníci – Uživatelské reporty.
 
-![Uživatelské reporty](https://github.com/gbily/Test/blob/master/U%C5%BEivatelsk%C3%A9%20reporty.png "Uživatelské reporty")
+![Uživatelské reporty](https://github.com/csob/posmerchantapi/blob/master/U%C5%BEivatelsk%C3%A9%20reporty.png "Uživatelské reporty")
 
 #####           4.3.3.1.	Seznam vygenerovaných výpisů customReport/list
 HTTP metoda: **POST**
