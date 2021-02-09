@@ -89,22 +89,43 @@ Výpisy mohou být uloženy ve formátech:
 Metoda vrátí seznam názvů souborů všech výpisů, vygenerovaných od daného data. Datum může být maximálně 1 měsíc zpět. Partnerský systém si musí pamatovat datum poslední kontroly výpisů a toto datum zaslat v následující kontrole. Pokud datum nebude uvedeno, vrátí se seznam výpisů za poslední měsíc.
 #####           2.2.1.2.	Stažení konkrétního výpisu report/get
 Metoda vrátí soubor požadovaného výpisu. Výpisy je možné stahovat pouze jednotlivě. Výpisy jsou nezávisle na uloženém formátu poskytovány vždy v komprimované podobě - zip.
-###     2.3. Account Transport
-####           2.3.1. Dotazy na zúčtovací modul
+###     2.3. Uživatelské reporty
+####           2.3.1. Dotazy na generované výpisy
+pmAPI umožňuje obchodníkovi automatizovat stahování výpisů z POSMerchantu. Pro tuto operaci potřebuje znát, jaké výpisy mu byly vygenerovány, a následně mít možnost je stáhnout.
+
+Výpisy nejsou shodné u všech obchodníků a ne každý obchodník využívá možnosti generování výpisů. 
+
+Výpisy mohou být generovány v časových intervalech:
+-	denní
+-	týdenní
+-	měsíční
+-	speciální
+
+Výpisy mohou být uloženy ve formátech:
+-	zip - souborový formát pro kompresi a archivaci dat
+-	txt - souborový formát pro ukládání textových informací
+-	pdf - Portable Document Format – Přenosný formát dokumentů je souborový formát vyvinutý firmou Adobe pro ukládání dokumentů nezávisle na softwaru i hardwaru, na kterém byly pořízeny.
+-	xls - souborový formát programu Microsoft Excel vyvinutý firmou Microsoft
+#####           2.3.1.1.	Seznam vygenerovaných výpisů customReport/list
+Metoda vrátí seznam názvů souborů všech výpisů, vygenerovaných od daného data. Datum může být maximálně 1 měsíc zpět. Partnerský systém si musí pamatovat datum poslední kontroly výpisů a toto datum zaslat v následující kontrole. Pokud datum nebude uvedeno, vrátí se seznam výpisů za poslední měsíc.
+#####           2.3.1.2.	Stažení konkrétního výpisu customReport/get
+Metoda vrátí soubor požadovaného výpisu. Výpisy je možné stahovat pouze jednotlivě. Výpisy jsou nezávisle na uloženém formátu poskytovány vždy v komprimované podobě - zip.
+###     2.4. Account Transport
+####           2.4.1. Dotazy na zúčtovací modul
 Account transport je zúčtovací modul pro odbavení bankovních karet ve veřejné dopravě. Poskytuje funkce pro agregaci jízdného, zúčtování a správu blacklistu. Account modul se stará především o agregaci plateb za jednotlivé jízdné jednou platební kartou do celkové sumy. Každé použití platební karty ve vozidle se nazývá tap. Sloučení plateb do jedné celkové sumy se nazývá vyúčtovací transakce neboli clearingová transakce. pmAPI umožňuje obchodníkovi číst seznamy tapů a clearingových transakcí ze zúčtovacího modulu.
-#####           2.3.1.1.	Seznam tapů transport/tap/list
+#####           2.4.1.1.	Seznam tapů transport/tap/list
 Metoda vrátí seznam jednotlivých tapů za zvolené období. Datum může být maximálně 1 měsíc zpět. Tapy lze filtrovat podle různých kritérií, která jsou popsána v ukázkách v kapitole "4.3.3.1. Seznam tapů transport/tap/list".
-#####           2.3.1.2.	Seznam clearingových transakcí transport/clear/list
+#####           2.4.1.2.	Seznam clearingových transakcí transport/clear/list
 Metoda vrátí seznam jednotlivých clearingových transakcí za zvolené období. Datum může být maximálně 1 měsíc zpět. Transakce lze filtrovat podle různých kritérií, která jsou popsána v ukázkách níže.
-###     2.4. DCC
-####           2.4.1.	Kurzovní lístek
+###     2.5. DCC
+####           2.5.1.	Kurzovní lístek
 pmAPI umožňuje obchodníkovi stažení aktuálního kurzovního lístku DCC, pokud má tuto službu povolenou.
 
 Data kurzovního lístku mohou mít různé formáty:
 -	txt formát
 -	xml formát 
-#####           2.4.1.1.	Stažení aktuálního kurzovního lístku dcc/kurz
+#####           2.5.1.1.	Stažení aktuálního kurzovního lístku dcc/kurz
 Metoda stáhne obchodníkovi aktuální kurzovní lístek z DCC enginu. Výstupní data kurzovního lístku budou konvertovány do formátu zadaného obchodníkem.
-###     2.5. Pomocné funkce
-####           2.5.1.	Kontrola dostupnosti echo
+###     2.6. Pomocné funkce
+####           2.6.1.	Kontrola dostupnosti echo
 Metoda pouze ověří vzájemnou funkčnost a korektnost podpisů obou stran. V odpovědi vrací čas serveru internetového portálu.
