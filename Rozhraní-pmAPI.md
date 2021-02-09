@@ -617,7 +617,7 @@ curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/customReport/get/12547/2020
 **Návratové hodnoty**
 Standardní HTTP status kódy.
 
-#####           4.3.3.2.	Stažení konkrétního výpisu customReport/get
+#####           4.3.3.3.	Stažení konkrétního výpisu customReport/get
 HTTP metoda: **GET**
 Formát dat: **URL**
  
