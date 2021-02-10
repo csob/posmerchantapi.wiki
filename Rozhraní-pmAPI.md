@@ -616,33 +616,6 @@ curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/customReport/get/12547/2020
 ```
 **Návratové hodnoty**
 Standardní HTTP status kódy.
-
-#####           4.3.3.3.	Stažení konkrétního výpisu customReport/get
-HTTP metoda: **GET**
-Formát dat: **URL**
- 
-**Požadavek**
-
-| Položka   | Typ    | Popis                                         |
-|-----------|--------|-----------------------------------------------|
-| MerchantId     | String | Identifikátor obchodníka. |
-| File    | String | Název souboru výpisu.    |
-| Signature | String | Podpis požadavku, kódováno v BASE64.         |
-
-**Struktura dat podpisu volání:**
-
-MerchantId|File
-
-**URL**
-```
-https://posman.csob.cz/api/pmapi/v1.0/customReport/get/{MerchantId}/{File}/{Signature}
-```
-**Příklad volání:**
-```
-curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/customReport/get/12547/00001.zip/url-encoded-base64-encoded-signature
-```
-**Návratové hodnoty**
-Standardní HTTP status kódy.
 ####           4.3.4.	Account Transport
 #####           4.3.4.1.	Seznam tapů transport/tap/list
 HTTP metoda: **POST**
