@@ -227,7 +227,7 @@ PosId|Date|Amount|VarSymbol|AuthCode|SeqId|ResultCode|ResultMessage|DateTime|Pay
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
- 
+
 **Požadavek**
 
 Základní parametry jsou shodné s definicí popsanou u operace payment/state.
@@ -461,7 +461,7 @@ Name|Dir|Extension|Length|LastModified
 #####           4.3.2.2.	Stažení konkrétního výpisu report/get
 HTTP metoda: **GET**
 Formát dat: **URL**
- 
+
 **Požadavek**
 
 | Položka   | Typ    | Popis                                         |
@@ -591,7 +591,7 @@ Name|Dir|Extension|Length|LastModified
 #####           4.3.3.2.	Stažení konkrétního výpisu customReport/get
 HTTP metoda: **GET**
 Formát dat: **URL**
- 
+
 **Požadavek**
 
 | Položka   | Typ    | Popis                                         |
