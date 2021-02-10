@@ -95,16 +95,8 @@ pmAPI umožňuje obchodníkovi automatizovat stahování výpisů z POSMerchantu
 
 Výpisy nejsou shodné u všech obchodníků a ne každý obchodník využívá možnosti generování výpisů. 
 
-Výpisy mohou být generovány v časových intervalech:
--	denní
--	týdenní
--	měsíční
--	speciální
-
 Výpisy mohou být uloženy ve formátech:
--	zip - souborový formát pro kompresi a archivaci dat
--	txt - souborový formát pro ukládání textových informací
--	pdf - Portable Document Format – Přenosný formát dokumentů je souborový formát vyvinutý firmou Adobe pro ukládání dokumentů nezávisle na softwaru i hardwaru, na kterém byly pořízeny.
+-	csv - souborový formát pro ukládání textových informací
 -	xls - souborový formát programu Microsoft Excel vyvinutý firmou Microsoft
 #####           2.3.1.1.	Seznam vygenerovaných výpisů customReport/list
 Metoda vrátí seznam názvů souborů všech výpisů, vygenerovaných od daného data. Datum může být maximálně 1 měsíc zpět. Partnerský systém si musí pamatovat datum poslední kontroly výpisů a toto datum zaslat v následující kontrole. Pokud datum nebude uvedeno, vrátí se seznam výpisů za poslední měsíc.
