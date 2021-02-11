@@ -91,7 +91,6 @@ Metoda vrátí seznam názvů souborů všech výpisů, vygenerovaných od dané
 Metoda vrátí soubor požadovaného výpisu. Výpisy je možné stahovat pouze jednotlivě. Výpisy jsou nezávisle na uloženém formátu poskytovány vždy v komprimované podobě - zip.
 ###     2.3. Uživatelské reporty
 ####           2.3.1. Dotazy na generované výpisy
- umožňuje obchodníkovi automatizovat stahování výpisů z POSMerchantu. Pro tuto operaci potřebuje znát, jaké výpisy mu byly vygenerovány, a následně mít možnost je stáhnout.
 pmAPI obchodníkovi umožňuje automatizovat stahování transakčních exportů, jestliže nechce čekat na vygenerování přímo na portále POS Merchant. Obchodník si zvolí transakční filtr na webovém portále POS Merchant a tento filtr se aplikuje pro tvorbu uživatelského reportu. Tento report je vzápětí odeslán na email, který obchodník zadal na webovém portále.
 
 Výpisy mohou být uloženy ve formátech:
