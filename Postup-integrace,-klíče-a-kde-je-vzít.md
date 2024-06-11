@@ -22,8 +22,6 @@ Při zvolení možnosti vložit vlastní klíč, vloží obchodník veřejnou č
 
 Při zvolení možnosti vygenerování testovacího klíče proběhne generování pomocí technologie JavaScript přímo na počítači obchodníka. Soukromý klíč neopustí počítač.
 
-![Vygenerované klíče](https://github.com/csob/posmerchantapi/blob/img/Vygenerovan%C3%A9%20kl%C3%AD%C4%8De.png "Vygenerované klíče")
-
 Veřejný klíč (public key) slouží k ověření podpisu zprávy od obchodníka na straně pmAPI. Tento klíč je vhodné stáhnout a zazálohovat pro případ jeho obnovy/opětovného zavedení na POSMerchant při problémech. Je nutné jej odeslat na server pomocí tlačítka POTVRDIT KLÍČE. Obchodník s tímto klíčem nepracuje. 
 
 Soukromý klíč (private key) slouží k podpisu zprávy zaslané obchodníkem na pmAPI. Tento klíč je nutné stáhnout, bezpečně zazálohovat a předat do systému komunikujícího na pmAPI.
@@ -54,8 +52,6 @@ Po schválení přechodu do ostrého provozu je obchodníkovi umožněno vygener
 
 Generování a registrace ostrého klíče probíhá v POSMerchantu (https://posman.csob.cz/posmerchant) na záložce Obchodníci, po kliknutí na ikonu klíče. Tato funkce je dostupná až po sjednání a povolení funkce pmAPI.
 
-![Vygenerované ostré klíče](https://github.com/csob/posmerchantapi/blob/img/Vygenerovan%C3%A9%20ostr%C3%A9%20kl%C3%AD%C4%8De.png "Vygenerované ostré klíče")
-
 Nabídne se možnost vygenerování klíče, případně vložení vlastního veřejného klíče.
 
 ![Generování klíčů ostrých klíčů obchodníka](https://github.com/csob/posmerchantapi/blob/img/Generov%C3%A1n%C3%AD%20kl%C3%AD%C4%8D%C5%AF%20ostr%C3%BDch%20kl%C3%AD%C4%8D%C5%AF%20obchodn%C3%ADka.png "Generování klíčů ostrých klíčů obchodníka")
@@ -63,8 +59,6 @@ Nabídne se možnost vygenerování klíče, případně vložení vlastního ve
 Při zvolení možnosti vložit vlastní klíč, vloží obchodník veřejnou část svého RSA klíče (public key).
 
 Při zvolení možnosti vygenerování klíče proběhne generování pomocí technologie JavaScript přímo na počítači obchodníka. Soukromý klíč neopustí počítač.
-
-![Vygenerované ostré klíče](https://github.com/csob/posmerchantapi/blob/img/Vygenerovan%C3%A9%20ostr%C3%A9%20kl%C3%AD%C4%8De.png "Vygenerované ostré klíče")
 
 Veřejný klíč (public key) slouží k ověření podpisu zprávy od obchodníka na strane pmAPI. Tento klíč je vhodné stáhnout a zazálohovat pro případ jeho obnovy/opětovného zavedení na POSMerchant při problémech. Je nutné jej odeslat na server pomocí tlačítka POTVRDIT KLÍČE. Obchodník s tímto klíčem nepracuje.
 
