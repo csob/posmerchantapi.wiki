@@ -26,7 +26,7 @@ V odpovědích na volání operací pmAPI jsou použity následující HTTP stat
 Při zpracování požadavku jsou nejprve kontrolovány základní parametry a ověřen podpis požadavku. V případě chyby při této základní kontrole obsahuje odpověď z hlediska bezpečnosti pouze obecný HTTP status kód (např. 400 Bad Request nebo 403 Forbidden).
 
 ###     4.2. Popis parametrů jednotlivých metod
-####           4.2.1.	Transakce
+####           4.2.1.	Transakce (původní endpoint (/v1))
 #####           4.2.1.1.	Zjištění stavu transakce payment/state
 HTTP metoda: **POST**
 
@@ -197,6 +197,7 @@ Struktura dat pro podpis odpovědi je shodná jako u operace payment/state.
 ```
 #####           4.2.1.3.	Znovuproplacení transakce payment/process
 HTTP metoda: **POST**
+
 Formát dat: **JSON**
 
 **Požadavek**
