@@ -13,6 +13,10 @@ Transakce může nabývat stavů:
 
 ![Stavy transakce](https://github.com/csob/posmerchantapi/blob/img/Stavy%20transakce.png "Stavy transakce")
 
+**Dělení funkcionality do dvou interface**
+
+Pro zachování funkcionality je interface rozdělen na dva samostatné endpointy. A to na původní endpoint /v1 a nový endpoint /v2. Dále popisované chování je společné pro oba endpointy. Liší se jen obsahem požadavku. Výstupy jsou stejné.
+
 #####           2.1.1.1. Zjištění stavu transakce payment/state
 Metoda sloužící ke zjištění aktuálního stavu transakce. Obchodník si její pomocí může ověřit existenci konkrétní transakce, popřípadě zkontrolovat provedení změny stavu, zaúčtování.
 #####           2.1.1.2. Změna stavu transakce
