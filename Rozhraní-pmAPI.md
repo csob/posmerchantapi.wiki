@@ -24,106 +24,10 @@ V odpovědích na volání operací pmAPI jsou použity následující HTTP stat
 | 503     | Service Unavailable | Služba je dočasné mimo provoz                                   |
 
 Při zpracování požadavku jsou nejprve kontrolovány základní parametry a ověřen podpis požadavku. V případě chyby při této základní kontrole obsahuje odpověď z hlediska bezpečnosti pouze obecný HTTP status kód (např. 400 Bad Request nebo 403 Forbidden).
-###     4.2. Podepisování
-Veškeré požadavky zaslané na pmAPI musí být podepsány soukromým klíčem obchodníka a jsou při přijetí ověřeny veřejným klíčem obchodníka.
 
-Veškeré odpovědi od pmAPI jsou podepsány soukromým klíčem banky a měly by být při přijetí obchodníkem ověřeny veřejným klíčem banky.
-####           4.2.1.	Sestavení podpisu volání
-Z dat odesílaných na server sestavíme RETEZEC_ZPRAVY tak, že jednotlivé datové položky seřadíme za sebe v pořadí, v jakém jsou ve specifikaci uvedeny. Pro oddělení jednotlivých položek se použije oddělovač „|“. Do výpočtu zahrneme všechny parametry odeslané v požadavku. Pokud tedy nebude některý nepovinný parametr použit, nebude ani ve výsledném řetězci.
-
-Pokud je položkou zprávy vnořený datový objekt, prostupuje se položkami tohoto objektu. V případě seznamu se do výsledného řetězce vkládají položky ve stejném pořadí, v jakém jsou uvedeny ve zprávě.
-
-Čísla jsou reprezentována v ASCII podobě, znaky jsou zapisované ve své binární reprezentaci (nejsou povoleny entity \uXXXX).
-Pro samotný výpočet podpisu se pak použije privátní klíč obchodníka.
-
-Pro samotný výpočet podpisu se pak použije privátní klíč obchodníka.
-
-`Signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))`
-
-Příklad:
-```
-RETEZEC_ZPRAVY = "M1TEST0001|20160215|12050|87598547|F05334EE|1789600"
-RSA_SIGNATURE = RSA_SIGN(RETEZEC_ZPRAVY)
-base64-encoded-signature = BASE64_ENCODE(RSA_SIGNATURE)
-Zpráva = {
-  "PosId":"M1TEST0001",
-  "Date":"20160215",
-  "Amount":12050,
-  "VarSymbol":"87598547",
-  "AuthCode":"F05334EE",
-  "SeqId":"1789600",
-  "Signature":"base64-encoded-signature"
-}
-```
-V případě ověření podpisu na POSmerchant API u GET operací do podpisu vstupují hodnoty parametrů, které jsou „URL dekódovány“.
-
-Pro výpočet podpisu (RSA_SIGN) je potřeba použít algoritmus založený na SHA-1. Například v Javě je potřeba použít při inicializaci třídy `java.security.Signature` algoritmus "SHA1withRSA", v PHP je potřeba použít "OPENSSL_ALGO_SHA1", což je defaultní algoritmus pro funkce `openssl_sign()` a `openssl_verify()`.
-
-#####           4.2.1.1.	Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST
-V operaci pro zjištění stavu transakce payment/state podepisujeme parametry následujícím způsobem.
-
-**Požadovaný výstup**
-```
-curl -v –X POST https://posman.csob.cz/api/pmapi/v1.0/payment/state \
--H "Content-Type:application/json" \
--d '{
-  "PosId":"M1TEST0001",
-  "Date":"20160215",
-  "Amount":12050,
-  "VarSymbol":"87598547",
-  "AuthCode":"F05334EE",
-  "SeqId":"1789600",
-  "Signature":"base64-encoded-signature"
-}'
-```
-**Výpočet Signature**
-```
-RETEZEC_ZPRAVY = "M1TEST0001|20160215|12050|87598547|F05334EE|1789600"
-Signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
-```
-#####           4.2.1.2.	Příklad sestavení podpisu pro požadavek posílaný pomocí metody GET
-Přenášené parametry v URL musí být „URL enkódovány“.
-
-V operaci pro stažení konkrétního výpisu report/get podepisujeme parametry následujícím způsobem.
-
-**Požadovaný výstup**
-```
-curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/report/get/12547/458849/00001.zip/url-encoded-base64-encoded-signature
-```
-**Výpočet Signature**
-```
-RETEZEC_ZPRAVY = "12547|458849|00001.zip"
-Signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
-```
-####           4.2.2.	Ověření podpisu odpovědi
-Podobně jako u vytvoření podpisu požadavku se pro ověření podpisu odpovědi z jednotlivých položek odpovědi vytvoří RETEZEC_ZPRAVY a pro ověření podpisu se použije veřejný klíč mpAPI.
-#####           4.2.2.1.	Příklad sestavení podpisu pro odpověď
-V operaci pro stažení konkrétního výpisu report/get vypočítáme podpis následujícím způsobem.
-
-**Odpověď**
-```
-{`
-  "PosId":"M1TEST0001",
-  "Date":"20160215",
-  "Amount":12050,
-  "VarSymbol":"87598547",
-  "AuthCode":"F05334EE",
-  "SeqId":"1789600",
-  "ResultCode":0,
-  "ResultMessage":"OK",
-  "DateTime":"20160215132045",
-  "PayStatus":"authorized",
-  "Signature":"base64-encoded-signature"
-}
-```
-**Výpočet Signature**
-```
-RETEZEC_ZPRAVY = "M1TEST0001|20160215|12050|87598547|F05334EE|1789600|0|OK|20160215132045|authorized"
-Signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
-```
-###     4.3. Podepisování
-####           4.3.1.	Transakce
-#####           4.3.1.1.	Zjištění stavu transakce payment/state
+###     4.2. Popis parametrů jednotlivých metod
+####           4.2.1.	Transakce
+#####           4.2.1.1.	Zjištění stavu transakce payment/state
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -223,7 +127,7 @@ PosId|Date|Amount|VarSymbol|AuthCode|SeqId|ResultCode|ResultMessage|DateTime|Pay
   "Signature":"base64-encoded-signature"
 }
 ```
-#####           4.3.1.2.	Reverzování transakce payment/reverse
+#####           4.2.1.2.	Reverzování transakce payment/reverse
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -291,7 +195,7 @@ Struktura dat pro podpis odpovědi je shodná jako u operace payment/state.
   "Signature":"base64-encoded-signature"
 }
 ```
-#####           4.3.1.3.	Znovuproplacení transakce payment/process
+#####           4.2.1.3.	Znovuproplacení transakce payment/process
 HTTP metoda: **POST**
 Formát dat: **JSON**
 
@@ -355,13 +259,13 @@ Podpis odpovědi je shodný s operací payment/reverse.
   "Signature":"base64-encoded-signature"
 }
 ```
-####           4.3.2.	Výpisy
+####           4.2.2.	Výpisy
 Pro přístup ke konkrétnímu výpisu je nutné zadat jeho unikátní ReportId. Tento identifikátor je uveden v POSMerchantu (https://posman.csob.cz/posmerchant), na záložce Obchodníci – Výpisy.
 
 ![Výpisy](https://github.com/csob/posmerchantapi/blob/img/V%C3%BDpisy.png "Výpisy")
 
 ![Detail výpisů](https://github.com/csob/posmerchantapi/blob/img/Detail%20v%C3%BDpis%C5%AF.png "Detail výpisů")
-#####           4.3.2.1.	Seznam vygenerovaných výpisů report/list
+#####           4.2.2.1.	Seznam vygenerovaných výpisů report/list
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -458,7 +362,7 @@ Name|Dir|Extension|Length|LastModified
   "Signature":"base64-encoded-signature"
 }
 ```
-#####           4.3.2.2.	Stažení konkrétního výpisu report/get
+#####           4.2.2.2.	Stažení konkrétního výpisu report/get
 HTTP metoda: **GET**
 Formát dat: **URL**
 
@@ -488,12 +392,12 @@ curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/report/get/12547/458849/000
 Standardní HTTP status kódy.
 
 Soubor výpisu.
-####           4.3.3.	Uživatelské reporty
+####           4.2.3.	Uživatelské reporty
 Umožňuje stahování výpisů z PM API do souboru CSV či XLSX. Stahování probíhá na pozadí a následně je možné tento výpis kdykoli znova stáhnout. Report se vytváří na základě dané konfigurace. Konfigurace reportů lze vyhledat v POSMerchantu (https://posman.csob.cz/posmerchant), na záložce Obchodníci – Uživatelské reporty.
 
 ![Uživatelské reporty](https://github.com/csob/posmerchantapi/blob/master/U%C5%BEivatelsk%C3%A9%20reporty.png "Uživatelské reporty")
 
-#####           4.3.3.1.	Seznam vygenerovaných výpisů customReport/list
+#####           4.2.3.1.	Seznam vygenerovaných výpisů customReport/list
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -588,7 +492,7 @@ Name|Dir|Extension|Length|LastModified
   "Signature":"base64-encoded-signature"
 }
 ```
-#####           4.3.3.2.	Stažení konkrétního výpisu customReport/get
+#####           4.2.3.2.	Stažení konkrétního výpisu customReport/get
 HTTP metoda: **GET**
 Formát dat: **URL**
 
@@ -616,8 +520,8 @@ curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/customReport/get/12547/2020
 ```
 **Návratové hodnoty**
 Standardní HTTP status kódy.
-####           4.3.4.	Account Transport
-#####           4.3.4.1.	Seznam tapů transport/tap/list
+####           4.2.4.	Account Transport
+#####           4.2.4.1.	Seznam tapů transport/tap/list
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -775,7 +679,7 @@ TerminalId|TerminalStatus|TerminalResponse|StoplistVersion|Token|MaskedPan|Vs|Ta
   "Signature":"base64-encoded-signature"
 }
 ```
-#####           4.3.4.2.	Seznam clearingových transakcí transport/clear/list
+#####           4.2.4.2.	Seznam clearingových transakcí transport/clear/list
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -900,8 +804,8 @@ Token|MaskedPan|AmountBase|AmountFinal|FirstTapDttm|LastTapDttm|PayDttm|Vs
   "Signature":"base64-encoded-signature"
 }
 ```
-####           4.3.5.	DCC
-#####           4.3.5.1.	Aktuální kurzovní lístek dcc/kurz
+####           4.2.5.	DCC
+#####           4.2.5.1.	Aktuální kurzovní lístek dcc/kurz
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
@@ -1017,8 +921,8 @@ XML formát:
   "Signature":"base64-encoded-signature"
 }
 ```
-####           4.3.6.	Pomocné funkce
-#####           4.3.6.1.	Kontrola dostupnosti echo
+####           4.2.6.	Pomocné funkce
+#####           4.2.6.1.	Kontrola dostupnosti echo
 HTTP metoda: **GET**
 
 **Požadavek**
@@ -1042,3 +946,100 @@ Požadavek nemá žádné parametry.
 **Příklad návratových hodnot:**
 
 `20160217154501`
+###     4.3. Podepisování
+Veškeré požadavky zaslané na pmAPI musí být podepsány soukromým klíčem obchodníka a jsou při přijetí ověřeny veřejným klíčem obchodníka.
+
+Veškeré odpovědi od pmAPI jsou podepsány soukromým klíčem banky a měly by být při přijetí obchodníkem ověřeny veřejným klíčem banky.
+####           4.3.1.	Sestavení podpisu volání
+Z dat odesílaných na server sestavíme RETEZEC_ZPRAVY tak, že jednotlivé datové položky seřadíme za sebe v pořadí, v jakém jsou ve specifikaci uvedeny. Pro oddělení jednotlivých položek se použije oddělovač „|“. Do výpočtu zahrneme všechny parametry odeslané v požadavku. Pokud tedy nebude některý nepovinný parametr použit, nebude ani ve výsledném řetězci.
+
+Pokud je položkou zprávy vnořený datový objekt, prostupuje se položkami tohoto objektu. V případě seznamu se do výsledného řetězce vkládají položky ve stejném pořadí, v jakém jsou uvedeny ve zprávě.
+
+Čísla jsou reprezentována v ASCII podobě, znaky jsou zapisované ve své binární reprezentaci (nejsou povoleny entity \uXXXX).
+Pro samotný výpočet podpisu se pak použije privátní klíč obchodníka.
+
+Pro samotný výpočet podpisu se pak použije privátní klíč obchodníka.
+
+`Signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))`
+
+Příklad:
+```
+RETEZEC_ZPRAVY = "M1TEST0001|20160215|12050|87598547|F05334EE|1789600"
+RSA_SIGNATURE = RSA_SIGN(RETEZEC_ZPRAVY)
+base64-encoded-signature = BASE64_ENCODE(RSA_SIGNATURE)
+Zpráva = {
+  "PosId":"M1TEST0001",
+  "Date":"20160215",
+  "Amount":12050,
+  "VarSymbol":"87598547",
+  "AuthCode":"F05334EE",
+  "SeqId":"1789600",
+  "Signature":"base64-encoded-signature"
+}
+```
+V případě ověření podpisu na POSmerchant API u GET operací do podpisu vstupují hodnoty parametrů, které jsou „URL dekódovány“.
+
+Pro výpočet podpisu (RSA_SIGN) je potřeba použít algoritmus založený na SHA-1. Například v Javě je potřeba použít při inicializaci třídy `java.security.Signature` algoritmus "SHA1withRSA", v PHP je potřeba použít "OPENSSL_ALGO_SHA1", což je defaultní algoritmus pro funkce `openssl_sign()` a `openssl_verify()`.
+
+#####           4.3.1.1.	Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST
+V operaci pro zjištění stavu transakce payment/state podepisujeme parametry následujícím způsobem.
+
+**Požadovaný výstup**
+```
+curl -v –X POST https://posman.csob.cz/api/pmapi/v1.0/payment/state \
+-H "Content-Type:application/json" \
+-d '{
+  "PosId":"M1TEST0001",
+  "Date":"20160215",
+  "Amount":12050,
+  "VarSymbol":"87598547",
+  "AuthCode":"F05334EE",
+  "SeqId":"1789600",
+  "Signature":"base64-encoded-signature"
+}'
+```
+**Výpočet Signature**
+```
+RETEZEC_ZPRAVY = "M1TEST0001|20160215|12050|87598547|F05334EE|1789600"
+Signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
+```
+#####           4.3.1.2.	Příklad sestavení podpisu pro požadavek posílaný pomocí metody GET
+Přenášené parametry v URL musí být „URL enkódovány“.
+
+V operaci pro stažení konkrétního výpisu report/get podepisujeme parametry následujícím způsobem.
+
+**Požadovaný výstup**
+```
+curl -v -X GET https://posman.csob.cz/api/pmapi/v1.0/report/get/12547/458849/00001.zip/url-encoded-base64-encoded-signature
+```
+**Výpočet Signature**
+```
+RETEZEC_ZPRAVY = "12547|458849|00001.zip"
+Signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
+```
+####           4.3.2.	Ověření podpisu odpovědi
+Podobně jako u vytvoření podpisu požadavku se pro ověření podpisu odpovědi z jednotlivých položek odpovědi vytvoří RETEZEC_ZPRAVY a pro ověření podpisu se použije veřejný klíč mpAPI.
+#####           4.3.2.1.	Příklad sestavení podpisu pro odpověď
+V operaci pro stažení konkrétního výpisu report/get vypočítáme podpis následujícím způsobem.
+
+**Odpověď**
+```
+{`
+  "PosId":"M1TEST0001",
+  "Date":"20160215",
+  "Amount":12050,
+  "VarSymbol":"87598547",
+  "AuthCode":"F05334EE",
+  "SeqId":"1789600",
+  "ResultCode":0,
+  "ResultMessage":"OK",
+  "DateTime":"20160215132045",
+  "PayStatus":"authorized",
+  "Signature":"base64-encoded-signature"
+}
+```
+**Výpočet Signature**
+```
+RETEZEC_ZPRAVY = "M1TEST0001|20160215|12050|87598547|F05334EE|1789600|0|OK|20160215132045|authorized"
+Signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
+```
