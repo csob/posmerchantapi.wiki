@@ -270,17 +270,17 @@ Formát dat: **JSON**
 
 Požadavky pro V2 payment/state, payment/reverse a payment/process obsahují jednotnou sadu parametrů popisující transakci. U jednotlivých volání funkcí jsou již uvedeny pouze parametry rozšiřující tuto společnou definici.
 
-| Položka   | Typ    | Délka    | M/O (povinnost)| Popis                                                                        |
-|-----------|--------|----------|----------------|------------------------------------------------------------------------------|
-| PosId     | String | 8-10     | Mandatory      | Identifikátor platebního terminálu. 8-10 znaků.                              |
-| Date      | String | 8        | Mandatory      | Datum vzniku transakce ve formátu YYYYMMDD (př. "20250115").                 |
-| Amount    | Number | 30       | Mandatory      | Částka transakce v setinách základní měny.                                   |
-| Currence  | String | 3        | Optional       | Měna dle ISO, ve které byla transakce uskutečněna (př. "CZK", "EUR", "HUF"). |
-| VarSymbol | String | 64       | Optional       | Variabilní symbol.                                                           |
-| AuthCode  | String | 16       | Mandatory      | Autorizační kód.                                                             |
-| ArnCode   | String | 16       | Optional       | Acquirer Reference Number kód.                                               |
-| SeqId     | String | 10       | Optional       | Sekvenční id transakce.                                                      |
-| Signature | String | --       | Mandatory      | Podpis požadavku, kódováno v BASE64.                                         |
+| Položka   | Typ    | Délka | M/O (povinnost)| Popis                                                                        |
+|-----------|--------|-------|----------------|------------------------------------------------------------------------------|
+| PosId     | String | 8-10  | Mandatory      | Identifikátor platebního terminálu. 8-10 znaků.                              |
+| Date      | String | 8     | Mandatory      | Datum vzniku transakce ve formátu YYYYMMDD (př. "20250115").                 |
+| Amount    | Number | 30    | Mandatory      | Částka transakce v setinách základní měny.                                   |
+| Currence  | String | 3     | Optional       | Měna dle ISO, ve které byla transakce uskutečněna (př. "CZK", "EUR", "HUF"). |
+| VarSymbol | String | 64    | Optional       | Variabilní symbol.                                                           |
+| AuthCode  | String | 16    | Mandatory      | Autorizační kód.                                                             |
+| ArnCode   | String | 16    | Optional       | Acquirer Reference Number kód.                                               |
+| SeqId     | String | 10    | Optional       | Sekvenční id transakce.                                                      |
+| Signature | String | --    | Mandatory      | Podpis požadavku, kódováno v BASE64.                                         |
 
 **Struktura dat podpisu požadavku:**
 
@@ -303,21 +303,21 @@ curl -v –X POST https://posman.csob.cz/api/pmapi/v2.0/payment/state \
 
 Návratové hodnoty pro payment/state, payment/reverse a payment/process obsahují jednotnou sadu parametrů, popisující aktuální transakci, její stav a výsledek operace. U jednotlivých volání funkcí jsou již uvedeny pouze příklady návratových hodnot s odkazem na tuto společnou definici.
 
-| Položka       | Typ    | Délka    | M/O (povinnost)| Popis                                                                        |
-|---------------|--------|----------|----------------|------------------------------------------------------------------------------|
-| PosId         | String | 8-10     | Mandatory      | Identifikátor platebního terminálu. 8-10 znaků.                              |
-| Date          | String | 8        | Mandatory      | Datum vzniku transakce ve formátu YYYYMMDD (př. "20250115").                 |
-| Amount        | Number | 30       | Mandatory      | Částka transakce v setinách základní měny.                                   |
-| Currence      | String | 3        | Optional       | Měna dle ISO, ve které byla transakce uskutečněna (př. "CZK", "EUR", "HUF"). |
-| VarSymbol     | String | 64       | Optional       | Variabilní symbol.                                                           |
-| AuthCode      | String | 16       | Mandatory      | Autorizační kód.                                                             |
-| ArnCode       | String | 16       | Optional       | Acquirer Reference Number kód.                                               |
-| SeqId         | String | 10       | Optional       | Sekvenční id transakce.                                                      |
-| ResultCode    | Number | 10       | Mandatory      | Výsledek operace, viz výčet.                                                 |
-| ResultMessage | String | 256      | Optional       | Textový popis výsledku operace.                                              |
-| DateTime      | String | 14       | Mandatory      | Datum a čas vzniku transakce ve formátu YYYYMMDDHHMMSS.                      |
-| PayStatus     | String | 30       | Mandatory      | Stav transakce.                                         |
-| Signature     | String | --       | Mandatory      | Podpis požadavku, kódováno v BASE64.                                         |
+| Položka       | Typ    | Délka | M/O (povinnost)| Popis                                                                        |
+|---------------|--------|------ |----------------|------------------------------------------------------------------------------|
+| PosId         | String | 8-10  | Mandatory      | Identifikátor platebního terminálu. 8-10 znaků.                              |
+| Date          | String | 8     | Mandatory      | Datum vzniku transakce ve formátu YYYYMMDD (př. "20250115").                 |
+| Amount        | Number | 30    | Mandatory      | Částka transakce v setinách základní měny.                                   |
+| Currence      | String | 3     | Optional       | Měna dle ISO, ve které byla transakce uskutečněna (př. "CZK", "EUR", "HUF"). |
+| VarSymbol     | String | 64    | Optional       | Variabilní symbol.                                                           |
+| AuthCode      | String | 16    | Mandatory      | Autorizační kód.                                                             |
+| ArnCode       | String | 16    | Optional       | Acquirer Reference Number kód.                                               |
+| SeqId         | String | 10    | Optional       | Sekvenční id transakce.                                                      |
+| ResultCode    | Number | 10    | Mandatory      | Výsledek operace, viz výčet.                                                 |
+| ResultMessage | String | 256   | Optional       | Textový popis výsledku operace.                                              |
+| DateTime      | String | 14    | Mandatory      | Datum a čas vzniku transakce ve formátu YYYYMMDDHHMMSS.                      |
+| PayStatus     | String | 30    | Mandatory      | Stav transakce.                                         |
+| Signature     | String | --    | Mandatory      | Podpis požadavku, kódováno v BASE64.                                         |
 
 Návratové kódy:
 
@@ -363,27 +363,28 @@ PosId|Date|Amount|VarSymbol|AuthCode|SeqId|ResultCode|ResultMessage|DateTime|Pay
   "Signature":"base64-encoded-signature"
 }
 ```
-#####           4.2.1.2.	Reverzování transakce payment/reverse
+#####           4.2.2.2.	Reverzování transakce /v2.0/payment/reverse
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
 
 **Požadavek**
 
-Základní parametry jsou shodné s definicí popsanou u operace payment/state.
+Základní parametry jsou shodné s definicí popsanou u operace /v2.0/payment/state.
 
-| Položka         | Typ    | Popis                                                   |
-|-----------------|--------|---------------------------------------------------------|
-| ProcessedAmount | Number | Částka transakce v setinách základní měny.              |
+| Položka         | Typ    | Délka | M/O | Popis                                                   |
+|-----------------|--------|-------|-----|---------------------------------------------------------|
+| ProcessedAmount | Number | 30    | M   | Částka transakce v setinách základní měny.              |
+| Reason          | String | 255   | M   | Důvod reversalu.                                        |
 
 **Struktura dat podpisu volání:**
 
-Struktura je shodná jako u operace payment/state doplněna o hodnotu |ProcessedAmount.
+Struktura je shodná jako u operace /v2.0/payment/state doplněna o hodnotu |ProcessedAmount.
 
 **Příklad volání:**
 
 ```
-curl -v –X POST https://posman.csob.cz/api/pmapi/v1.0/payment/reverse \
+curl -v –X POST https://posman.csob.cz/api/pmapi/v2.0/payment/reverse \
 -H "Content-Type:application/json" \
 -d '{
   "PosId":"M1TEST0001",
@@ -393,14 +394,15 @@ curl -v –X POST https://posman.csob.cz/api/pmapi/v1.0/payment/reverse \
   "AuthCode":"F05334EE",
   "SeqId":"1789600",
   "ProcessedAmount":"2000",
+  "Reason":"Nekompletni zbozi",
   "Signature":"base64-encoded-signature"
-}
+}'
 ```
 **Návratové hodnoty**
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace payment/state.
+Návratové hodnoty jsou shodné s definicí popsanou u operace /v2.0/payment/state.
 
-Struktura dat pro podpis odpovědi je shodná jako u operace payment/state.
+Struktura dat pro podpis odpovědi je shodná jako u operace /v2.0/payment/state.
 
 **Příklad návratových hodnot pro úspěšně zpracovaný požadavek:**
 ```
@@ -431,24 +433,24 @@ Struktura dat pro podpis odpovědi je shodná jako u operace payment/state.
   "Signature":"base64-encoded-signature"
 }
 ```
-#####           4.2.1.3.	Znovuproplacení transakce payment/process
+#####           4.2.2.3.	Znovuproplacení transakce /v2.0/payment/process
 HTTP metoda: **POST**
 
 Formát dat: **JSON**
 
 **Požadavek**
 
-Základní parametry jsou shodné s definicí popsanou u operace payment/state.
+Základní parametry jsou shodné s definicí popsanou u operace /v2.0/payment/reverse.
 
 | Položka         | Typ    | Popis                                                   |
 |-----------------|--------|---------------------------------------------------------|
 | ProcessedAmount | Number | Částka transakce v setinách základní měny.              |
 
-Podpis volání je shodný s operací payment/reverse.
+Podpis volání je shodný s operací /v2.0/payment/reverse.
 
 **Příklad volání:**
 ```
-curl -v –X POST https://posman.csob.cz/api/pmapi/v1.0/payment/reverse \
+curl -v –X POST https://posman.csob.cz/api/pmapi/v2.0/payment/process \
 -H "Content-Type:application/json" \
 -d '{
   "PosId":"M1TEST0001",
@@ -458,14 +460,15 @@ curl -v –X POST https://posman.csob.cz/api/pmapi/v1.0/payment/reverse \
   "AuthCode":"F05334EE",
   "SeqId":"1789600",
   "ProcessedAmount":"2000",
+  "Reason":"Nekompletni zbozi",
   "Signature":"base64-encoded-signature"
 }'
 ```
 **Návratové hodnoty**
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace payment/state.
+Návratové hodnoty jsou shodné s definicí popsanou u operace /v2.0/payment/reverse.
 
-Podpis odpovědi je shodný s operací payment/reverse.
+Podpis odpovědi je shodný s operací /v2.0/payment/reverse.
 
 **Příklad návratových hodnot pro úspěšně zpracovaný požadavek:**
 ```
