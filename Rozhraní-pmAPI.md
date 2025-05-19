@@ -442,10 +442,6 @@ Formát dat: **JSON**
 
 Základní parametry jsou shodné s definicí popsanou u operace /v2.0/payment/reverse.
 
-| Položka         | Typ    | Popis                                                   |
-|-----------------|--------|---------------------------------------------------------|
-| ProcessedAmount | Number | Částka transakce v setinách základní měny.              |
-
 Podpis volání je shodný s operací /v2.0/payment/reverse.
 
 **Příklad volání:**
